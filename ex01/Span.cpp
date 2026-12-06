@@ -56,3 +56,24 @@ unsigned int Span::longestSpan() const
     long min = *itMin;
     return (static_cast<unsigned int>(max - min));
 }
+
+unsigned int Span::shortestSpan() const
+{
+    if (this->_numbers.size() < 2)
+        throw (TooShortException());
+
+    std::vector<int> sorted = this->_numbers;
+    std::sort(sorted.begin(), sorted.end());
+    size_t i = 0;
+    long shortest = -1;
+    
+    while (i < sorted.size() - 1)
+    {
+        long gap = static_cast<long>(sorted[i + 1]) - static_cast<long>(sorted[i]);
+
+        if (shortest == -1 || gap < shortest)
+          shortest = gap;
+        i++;
+    }
+    return (static_cast<unsigned int>(shortest));
+}
