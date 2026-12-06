@@ -3,6 +3,7 @@
 
 #include <vector>
 #include <exception>
+#include <iterator>
 
 class Span
 {
@@ -18,6 +19,15 @@ class Span
     void addNumber(int num);
     unsigned int shortestSpan() const;
     unsigned int longestSpan() const;
+
+    template <typename Iterator>
+    void addRange(Iterator begin, Iterator end)
+    {
+        if (this->_numbers.size() + std::distance(begin, end) > this->_n)
+            throw (FullException());
+        this->_numbers.insert(this->_numbers.end(), begin, end);
+    }
+
     class FullException : public std::exception 
     {
         public:
