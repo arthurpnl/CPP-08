@@ -1,0 +1,8 @@
+*.o
+easyfind
+span
+mutantstack
+TODO.md
+NOTES.md
+.DS_Store
+*.pdf
